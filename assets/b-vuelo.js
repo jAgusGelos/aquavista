@@ -1,4 +1,4 @@
-/* B · Vuelo v15 (= v14 + nube de Veo como secuencia de cuadros: el scroll la mueve sin saltos). v14 (= v13 + responsive en notebooks: tamaños limitados por el alto de la pantalla). v13 (= v12 + transición con video de Veo 3.1: la nube baja hasta el kayak movida por el scroll). v12 (= v11 + nube real: la portada se va entre nubes de video, dos clips para comparar). v11 (= v10 + momentos con más barrio, titulares del vuelo sobre su toma, nube más fluida). v10 (= v9 + altímetro y banderines nuevos de Figma, loader de entrada, sin barra de color ni calles de hormigón). v9 (= v8 + color con significado e hilo de color; calles de hormigón en amenities). v8 (= v7 con los ajustes de tipografía de Figma) (base v6; nube más larga y suave, subida kayak → laguna → sierras con el spot 06 al revés): la portada se va con una máscara (nubes, ola o círculo) y el dron sólo sube; altímetro a la derecha,
+/* B · Vuelo v16 (= v15 + ajustes para celular: menú, momentos, cifras y amenities). v15 (= v14 + nube de Veo como secuencia de cuadros: el scroll la mueve sin saltos). v14 (= v13 + responsive en notebooks: tamaños limitados por el alto de la pantalla). v13 (= v12 + transición con video de Veo 3.1: la nube baja hasta el kayak movida por el scroll). v12 (= v11 + nube real: la portada se va entre nubes de video, dos clips para comparar). v11 (= v10 + momentos con más barrio, titulares del vuelo sobre su toma, nube más fluida). v10 (= v9 + altímetro y banderines nuevos de Figma, loader de entrada, sin barra de color ni calles de hormigón). v9 (= v8 + color con significado e hilo de color; calles de hormigón en amenities). v8 (= v7 con los ajustes de tipografía de Figma) (base v6; nube más larga y suave, subida kayak → laguna → sierras con el spot 06 al revés): la portada se va con una máscara (nubes, ola o círculo) y el dron sólo sube; altímetro a la derecha,
    banderitas de amenities que aparecen en secuencia. Sin movimiento reducido: no corre. */
 (() => {
   if (!document.documentElement.classList.contains("mo")) return;
@@ -19,7 +19,7 @@
   const flights = [...document.querySelectorAll("[data-flight]")].map((el) => {
     const f = { el, v: el.querySelector("video"), focus: parse(el.dataset.focus),
       beats: [...el.querySelectorAll(".beat")].map((b) => ({ el: b, a: +b.dataset.in, b: +b.dataset.out, o: -1 })),
-      start: +(el.dataset.start || 0), beatsEl: el.querySelector('.beats'), cur: 0, dur: 0, ready: false, loaded: false };
+      start: +((matchMedia("(max-width: 767px)").matches && el.dataset.startM) || el.dataset.start || 0), /* v19: en el celular la nube tiene más recorrido */ beatsEl: el.querySelector('.beats'), cur: 0, dur: 0, ready: false, loaded: false };
     f.load = () => {
       if (f.loaded) return; f.loaded = true;
       f.v.preload = "auto";
@@ -137,24 +137,31 @@
   requestAnimationFrame(frame);
 })();
 
-/* v5 · Mantenimiento: el número del paso activo se llena como nivel de agua (los demás se vacían). */
+/* v18 · Mantenimiento en carrusel horizontal: la sección ocupa una pantalla (el scroll vertical pasa de largo)
+   y los cuatro datos se pasan deslizando hacia el costado o con las barritas, que son botones. */
 (() => {
-  if (!document.documentElement.classList.contains("mo")) return;
   const tec = document.querySelector(".tec5"); if (!tec) return;
-  const items = [...tec.querySelectorAll(".steps > *")];
-  const sync = () => items.forEach((el, i) => el.classList.toggle("in", String(i) === tec.dataset.step));
-  new MutationObserver(sync).observe(tec, { attributes: true, attributeFilter: ["data-step"] });
-  sync();
-  // v15: las barritas llevan a su dato (al medio del tramo de scroll de ese paso)
-  const ticks = [...tec.querySelectorAll(".ticks button")], n = items.length;
-  const mark = () => ticks.forEach((b, i) => b.setAttribute("aria-current", String(String(i) === tec.dataset.step)));
-  new MutationObserver(mark).observe(tec, { attributes: true, attributeFilter: ["data-step"] });
-  mark();
-  ticks.forEach((b, i) => b.addEventListener("click", () => {
-    const top = tec.getBoundingClientRect().top + scrollY, span = tec.offsetHeight - innerHeight;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    scrollTo({ top: Math.round(top + span * (i + .5) / n), behavior: reduce ? "auto" : "smooth" });
-  }));
+  const track = tec.querySelector(".steps");
+  const items = [...track.children];
+  const ticks = [...tec.querySelectorAll(".ticks button")];
+  const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const set = (i) => {
+    const st = String(i);
+    if (tec.dataset.step !== st) tec.dataset.step = st;
+    items.forEach((el, k) => { el.classList.toggle("in", k === i); el.setAttribute("aria-hidden", String(k !== i)); el.inert = k !== i; });
+    ticks.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+  };
+  const cur = () => Math.max(0, Math.min(items.length - 1, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+  const go = (i) => { i = Math.max(0, Math.min(items.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: reduce() ? "auto" : "smooth" }); set(i); };
+  let raf = 0;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => set(cur())); }, { passive: true });
+  ticks.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); }
+  });
+  addEventListener("resize", () => { track.scrollLeft = +tec.dataset.step * track.clientWidth; });
+  set(0);
 })();
 
 
@@ -176,7 +183,7 @@
         v.preload = "auto"; v.load();
       }
       const sc = document.createElement("script");
-      sc.src = veo ? "assets/integrada/nube-veo-v15.js" : "assets/integrada/nube-real-v12.js";
+      sc.src = veo ? "assets/integrada/nube-veo-v19.js" : "assets/integrada/nube-real-v12.js";
       document.body.append(sc);
     } else nr.remove();
   }
@@ -280,7 +287,7 @@
   const draw = () => {
     raf = 0;
     const max = root.scrollHeight - innerHeight, mid = innerHeight * .5;
-    root.style.setProperty("--hp", max > 0 ? (scrollY / max).toFixed(4) : 0);
+    // v19: ya no se escribe --hp en :root en cada scroll (nadie lo usaba y obligaba a recalcular toda la página)
     let t = "laguna";
     for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { t = s.dataset.tema; break; } }
     if (secs[0] && t === secs[0].dataset.tema && alt && alt.classList.contains("is-on") && window.__altTema) t = window.__altTema;
@@ -288,6 +295,8 @@
     // Navbar: marca la sección que ocupa el centro de la pantalla (refuerza al observador de v3.js)
     let navId = "";
     for (const [id, s] of navSecs) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { navId = id; break; } }
+    // v20: el pie es parte de Contacto: pasada la última sección, sigue marcada la última pestaña
+    if (!navId && navSecs.length) { const [lid, lel] = navSecs[navSecs.length - 1]; if (lel.getBoundingClientRect().bottom <= mid) navId = lid; }
     if (navId !== curNav) { curNav = navId; navLinks.forEach((a) => a.hash === "#" + navId ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };

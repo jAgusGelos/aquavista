@@ -425,6 +425,189 @@
   @media (min-width: 768px) { .momentos .stage { padding-block: clamp(84px, 14vh, 110px) clamp(24px, 6vh, 48px); } }
   /* Amenities: en pantallas anchas la foto se recorta abajo, no arriba, para que el título no pise los banderines */
   @media (min-width: 768px) { .mo .amen .canvas { top: max(50%, calc(100vw * 1447 / 2576 / 2)); } }
+
+  /* ================= v16 · Celular =================
+     1) Menú: en pantallas de 380px o menos el botón dice "Agendá" (antes quedaba cortado).
+     2) Momentos: las fotos se miden por el alto de la pantalla, así llenan el espacio sin franja vacía.
+     3) Mantenimiento: la unidad ("veces", "%") va al lado del número, en la misma línea, como en desktop.
+     4) Amenities: el título baja al pie de la pantalla, donde no hay banderines. */
+  /* Los textos del vuelo no son clicables: que no tapen el botón del hero */
+  .beats { pointer-events: none; }
+  /* v17 · Mantenimiento: un solo dato y una sola pantalla (el resto está en "Saber más") */
+  .mo .tec5 { height: 100svh; }
+  @media (max-width: 767px) { .mo .tec5 { height: 100svh; } }
+  .tec5 .steps { min-height: 0; }
+  /* v17 · Logo de Crystal Lagoons en lugar del texto (toma el color del texto) */
+  .cl-mark { display: block; width: 5.4em; max-width: 100%; aspect-ratio: 1111 / 219; margin-top: .12em; background: currentColor;
+    -webkit-mask: url(assets/brand/crystal-lagoons.svg) left center / contain no-repeat; mask: url(assets/brand/crystal-lagoons.svg) left center / contain no-repeat; }
+  @media (min-width: 768px) { .cl-mark { display: inline-block; width: 6.4em; margin: 0 0 0 .08em; vertical-align: -.36em; } }
+  .fnav-cta .t-s { display: none; }
+  @media (max-width: 380px) {
+    .fnav .fnav-cta { width: auto; padding: 0 14px; gap: 6px; }
+    .fnav .fnav-cta .t.roll { display: none; }
+    .fnav .fnav-cta .t-s { display: inline; }
+  }
+  @media (max-width: 767px) {
+    .momentos .stage { align-content: center; gap: clamp(20px, 3.5svh, 32px); padding-block: 92px 32px; }
+    .momentos .tile .ph { width: auto; height: clamp(300px, 54svh, 500px); }
+    .momentos .track { align-items: center; }
+    .momentos .tile figcaption { font-size: 17px; padding: 36px 16px 14px; }
+    .tec5 .fig .k { font-size: clamp(64px, 19vw, 88px); letter-spacing: -0.02em; align-items: baseline; gap: .08em; }
+    .tec5 .fig .k .u { font-size: .26em; margin-top: 0; letter-spacing: 0; }
+    .amen h2 { top: auto; bottom: calc(72px + env(safe-area-inset-bottom)); max-width: 11ch; }
+    .amen .shade { background: linear-gradient(0deg, rgb(26 29 61 / .7), rgb(26 29 61 / 0) 30%), linear-gradient(180deg, rgb(26 29 61 / .35), rgb(26 29 61 / 0) 18%); }
+  }
+
+  /* ================= v18 · Ajustes del Figma mobile =================
+     1) Menú: toma el color de la sección (ladrillo en mantenimiento, turquesa en amenities).
+     2) Mantenimiento: carrusel horizontal (el scroll vertical pasa de largo) con barritas como botones;
+        el degradé de abajo pasa de azul a ladrillo (sala de máquinas y cisternas).
+     3) En celular: altímetro fijo donde quedó en el Figma, títulos arriba, botones del cierre en una fila
+        con el reflejo del texto, y pie centrado. */
+  .fnav[data-tone="brick"], .fnav[data-tone="teal"] { color: var(--arena); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px rgb(255 234 197 / .16), 0 10px 30px -12px rgb(26 29 61 / .4); }
+  .fnav[data-tone="brick"] { background: #CA5D34; }
+  .fnav[data-tone="teal"] { background: var(--turquesa); }
+  .fnav[data-tone="brick"] .fnav-cta, .fnav[data-tone="teal"] .fnav-cta { background: var(--arena); color: var(--marino); }
+  .fnav[data-tone="brick"] ul a[aria-current="true"], .fnav[data-tone="teal"] ul a[aria-current="true"] { background: rgb(255 234 197 / .18); }
+  @media (hover: hover) and (pointer: fine) {
+    .fnav[data-tone="brick"] ul a:hover, .fnav[data-tone="teal"] ul a:hover { background: rgb(255 234 197 / .14); }
+    .fnav[data-tone="brick"] .fnav-cta:hover, .fnav[data-tone="teal"] .fnav-cta:hover { background: #fff; }
+  }
+
+  /* Mantenimiento · carrusel. La pista sangra hasta el borde para que el dato siguiente no asome. */
+  .tec5 .steps { display: flex; align-items: flex-end; gap: calc(2 * var(--m)); min-height: 0; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--m)); padding-inline: var(--m); scroll-padding-inline: var(--m); }
+  .tec5 .steps::-webkit-scrollbar { display: none; }
+  .tec5 .steps > *, .mo .tec5 .steps > * { flex: 0 0 100%; min-width: 0; grid-area: auto; scroll-snap-align: start; opacity: 1; transform: none; filter: none; }
+  .tec5 .steps:focus-visible { outline: 2px solid var(--arena); outline-offset: 4px; }
+  .tec5-in { max-width: none; }
+  :root:not(.mo) .tec5 .ticks { display: flex; }
+  .tec5 .ticks i { transition: background-color 300ms var(--ease-out), height 200ms var(--ease-out); }
+  .tec5[data-step="0"] .ticks button:nth-child(-n+1) i, .tec5[data-step="1"] .ticks button:nth-child(-n+2) i,
+  .tec5[data-step="2"] .ticks button:nth-child(-n+3) i, .tec5[data-step="3"] .ticks button:nth-child(-n+4) i { height: 6px; }
+  .tec5 .media::after { background:
+    linear-gradient(90deg, rgb(58 22 12 / .74) 0%, rgb(58 22 12 / .46) 42%, rgb(58 22 12 / .06) 72%),
+    linear-gradient(180deg, rgb(58 22 12 / .3) 0%, rgb(202 93 52 / 0) 30%, rgb(202 93 52 / .2) 70%, rgb(74 28 14 / .6) 100%); }
+
+  @media (min-width: 768px) { .m-br { display: none; } }
+  @media (max-width: 767px) {
+    /* Menú: barra a lo ancho (375 px), logo, "Menú" y "Consultas" repartidos */
+    .fnav { width: calc(100vw - 28px); max-width: none; min-height: 56px; justify-content: space-between; padding: 8px 9px 8px 16px; }
+    .fnav-logo { margin-right: 0; }
+    .fnav .fnav-cta { width: auto; min-height: 38px; margin-left: 0; padding: 0 12px; gap: 6px; font-weight: 600; }
+    .fnav .fnav-cta .t.roll { display: none; }
+    .fnav .fnav-cta .t-s { display: inline; }
+    /* Hero: botón más chico */
+    .hero .btn, .cover .btn { min-height: 40px; padding: 10px 11px; gap: 8px; }
+    .cover .hero-in, .hero-in { padding-bottom: 71px; gap: 16px; }
+
+    /* Altímetro: posición exacta del Figma (sol 167, línea 196 a 544, agua 554 a 570) y etiquetas siempre visibles */
+    .alt { top: 172.5px; right: 12.5px; height: 397.5px; width: 150px; translate: none; }
+    .alt .rail { top: 24px; bottom: 26px; }
+    .alt ol { inset: 24px 0 26px; }
+    .alt .mark { top: 24px; }
+    .alt .water { height: 16px; }
+    .alt li:not(.on) a { color: var(--arena); font-size: 12px; font-weight: 300; }
+    .alt li:not(.on) a::after { background: currentColor; }
+    .alt li.on a { font-size: 14px; font-weight: 600; }
+    .alt a { text-shadow: 0 1px 8px rgb(26 29 61 / .5); }
+
+    /* Momentos: título más grande y arriba */
+    .momentos h2 { font-size: 34px; translate: 0 -45px; }
+
+    /* Mantenimiento: título arriba, dato abajo */
+    .tec5 .stage { align-content: stretch; }
+    .tec5-in { grid-template-rows: auto 1fr auto; align-items: end; gap: 0; min-height: 100svh; padding-block: 135px 82px; }
+    .tec5 h2 { font-size: 34px; line-height: 1.06; margin: 0; align-self: start; max-width: none; }
+    .beat .say { max-width: none; }
+    .tec5 .steps { margin-bottom: 20px; }
+    .tec5 .lead2 b { font-size: 34px; line-height: 1.06; margin-bottom: 14px; }
+    .tec5 .lead2 b::before { display: none; }
+    .tec5 .fig p:not(.k), .tec5 .lead2 p { font-size: 16px; line-height: 1.5; max-width: none; }
+    .tec5 .fig .k { font-size: 100px; line-height: .94; letter-spacing: -0.03em; }
+    .tec5 .fig .k .u { font-size: 34px; }
+    .tec5 .fig h3 { font-size: 24px; }
+    .tec5 .row5 { gap: 12px 17px; }
+    .tec5 .row5 .btn { min-height: 42px; padding: 0 10px; font-size: 16px; }
+    .tec5 .media::after { background:
+      linear-gradient(180deg, rgb(58 22 12 / .35) 0%, rgb(58 22 12 / .12) 30%, rgb(74 28 14 / .86) 100%),
+      linear-gradient(180deg, rgb(202 93 52 / 0) 30%, rgb(202 93 52 / .2) 100%); }
+
+    /* Amenities: título arriba, tinte turquesa abajo */
+    .amen h2 { top: 135px; bottom: auto; font-size: 34px; line-height: 1.06; max-width: none; }
+    .amen .shade { background: linear-gradient(180deg, rgb(26 29 61 / .55), rgb(26 29 61 / 0) 30%), linear-gradient(180deg, rgb(32 158 158 / 0) 30%, rgb(32 158 158 / .2)); }
+
+    /* Cierre: dos líneas, reflejo sólo de la línea fuerte, botones en una fila */
+    .cierre h2 { font-size: 34px; line-height: 1.06; max-width: none; }
+    .cierre h2 .thin { display: block; }
+    .cierre .calm { display: block; height: 58px; margin-top: 2px; }
+    .cierre .calm span { font-size: 34px; line-height: 1.06; max-width: none; opacity: .3; }
+    .cierre .calm .thin { display: none; }
+    .cierre .contact { flex-wrap: nowrap; gap: 15px; margin-top: 10px; }
+    .cierre .contact .btn { min-height: 40px; padding: 0 10px; gap: 8px; font-size: 17px; }
+    .cierre .btn--line { background: rgb(26 29 61 / .25); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .cierre .wrap { padding-bottom: 71px; }
+
+    /* Pie: logo de Crystal Lagoons centrado y línea final centrada */
+    .pie-top .cl { justify-self: center; width: 159px; height: 31px; color: #fff; margin-top: 9px; }
+    .pie-base { justify-content: center; text-align: center; font-size: 12px; }
+  }
+  /* ================= v19 =================
+     1) Nubes más fluidas: más recorrido para la nube en el celular (ver también el JS).
+     2) Celular: el "3" como en el Figma (número 110 px, texto a la derecha, centrado) y "Crystal Lagoons®"
+        en texto (no el logo) por tema legal. En desktop sigue el logo.
+     3) Corte recto entre Momentos y Mantenimiento; Mantenimiento queda fijo más tiempo (se nota el cambio de menú).
+     4) Amenities: foto nueva y degradé turquesa (actividades al aire libre, #209E9E). */
+  .cl-t { display: none; }
+  .cl-t .reg { font-size: .3em; font-weight: 400; letter-spacing: 0; margin-left: .12em; vertical-align: baseline; }
+  .momentos { padding-bottom: 0; }
+  .mo .tec5 { height: 200vh; height: 200svh; }
+  @media (min-width: 768px) { .mo .tec5 { height: 220vh; } }
+  .amen .shade { background:
+    linear-gradient(180deg, rgb(13 64 64 / .62) 0%, rgb(13 64 64 / 0) 34%),
+    linear-gradient(180deg, rgb(32 158 158 / 0) 38%, rgb(32 158 158 / .34) 100%); }
+  .amen h2 { text-shadow: 0 2px 22px rgb(13 64 64 / .55); }
+  @media (max-width: 767px) {
+    .mo .flight--1 { height: 540vh; }
+    .beat .num { align-items: center; gap: 10px; }
+    .beat .num b { font-size: 110px; line-height: .8; letter-spacing: -0.05em; margin-left: 0; }
+    .beat .num span { font-size: 24px; line-height: 1.05; font-weight: 600; max-width: 9ch; transform: none; }
+    .beat .num + p { margin-top: 18px; font-size: 17px; line-height: 1.5; }
+    .cl-mark { display: none; }
+    .cl-t { display: inline; font-weight: 700; }
+    .beat .say--cl { line-height: 1; letter-spacing: -0.044em; }
+    .beat:has(.num) { translate: 0 7px; }
+    .beat:has(.say--cl) { translate: 0 -16px; }
+    .amen .shade { background:
+      linear-gradient(180deg, rgb(13 64 64 / .6) 0%, rgb(13 64 64 / 0) 30%),
+      linear-gradient(180deg, rgb(32 158 158 / 0) 30%, rgb(32 158 158 / .3) 100%); }
+  }
+
+  /* ================= v20 =================
+     CL® en texto también en compu (legales), menú blanco sólido después de Amenities,
+     degradé recto (no redondo) detrás de los textos del vuelo, menú desplegado sólido. */
+  .cl-mark { display: none !important; }
+  .cl-t { display: inline !important; font-weight: 700; }
+  .beat::before { display: none; }
+  .flight--1 .media::after { background: linear-gradient(180deg, rgb(26 29 61 / 0) 55%, rgb(26 29 61 / .22) 75%, rgb(26 29 61 / .62) 100%); }
+  .fnav[data-tone="solid"] { color: var(--marino); background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px rgb(36 40 81 / .08), 0 10px 30px -12px rgb(26 29 61 / .35); }
+  @media (max-width: 899px) {
+    .fnav ul { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .fnav[data-tone="light"] ul, .fnav[data-tone="solid"] ul { background: #fff; }
+    .fnav[data-tone="dark"] ul { background: var(--marino-900); }
+  }
+  @media (max-width: 767px) {
+    .flight--1 .media::after { background: linear-gradient(180deg, rgb(26 29 61 / 0) 55%, rgb(26 29 61 / .3) 75%, rgb(26 29 61 / .8) 100%); }
+    .amen h2 { top: 84px; }
+  }
+  @media (min-width: 768px) {
+    /* v20 · títulos en 2 renglones, como el Figma v7 */
+    .momentos h2 { max-width: none; }
+    .cierre h2 { max-width: none; }
+    .cierre h2 .thin { display: block; }
+    .cierre .calm > span { max-width: none; }
+    .cierre .calm .thin { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -441,7 +624,7 @@
     <li><a href="#visita">Contacto</a></li>
   </ul>
   <a class="btn fnav-cta" href="https://wa.me/549XXXXXXXXXX?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20Acquavista" target="_blank" rel="noopener">
-    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#wa-ico"/></svg><span class="t roll"><span>Agendá tu visita</span><span aria-hidden="true">Agendá tu visita</span></span>
+    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#wa-ico"/></svg><span class="t roll"><span>Agendá tu visita</span><span aria-hidden="true">Agendá tu visita</span></span><span class="t-s">Consultas</span><span class="sr"> por WhatsApp</span>
   </a>
 </nav>
 
@@ -465,7 +648,7 @@
 <main id="top">
   <!-- 1 · Portada + vuelo que sólo sube (kayak, laguna, barrio, sierras), en una sola escena.
        La portada se va con una máscara (nubes, ola o círculo) y deja ver el kayak desde arriba. -->
-  <section class="flight flight--1 scene" data-tema="laguna" id="laguna" data-flight data-start=".24" data-scene data-focus="0:48,.6:50,1:50" data-nav="light" aria-labelledby="h1">
+  <section class="flight flight--1 scene" data-tema="laguna" id="laguna" data-flight data-start=".24" data-start-m=".28" data-scene data-focus="0:48,.6:50,1:50" data-nav="light" aria-labelledby="h1">
     <span class="anchor" id="a-laguna" style="top:calc((100% - 100vh) * .63)"></span>
     <span class="anchor" id="a-barrio" style="top:calc((100% - 100vh) * .78)"></span>
     <span class="anchor" id="a-sierras" style="top:calc((100% - 100vh) * .98)"></span>
@@ -476,10 +659,10 @@
         </video>
       </div>
       <div class="beats">
-        <div class="beat" data-in="0" data-out=".16"><p class="say"><span class="thin">Lo extraordinario</span> ya no es una excepción.</p></div>
-        <div class="beat" data-in=".19" data-out=".35"><p class="say">Es cosa de todos los días.</p></div>
+        <div class="beat" data-in="0" data-out=".16"><p class="say"><span class="thin">Lo extraordinario</span><br class="m-br"> ya no es una excepción.</p></div>
+        <div class="beat" data-in=".19" data-out=".35"><p class="say">Es cosa de<br class="m-br"> todos los días.</p></div>
         <div class="beat" data-in=".45" data-out=".58"><div class="num"><b>3</b><span>hectáreas de aguas cristalinas</span></div><p>Con 6.300 m² de playas de arena para kayak, paddle y vela.</p></div>
-        <div class="beat" data-in=".63" data-out=".79"><p class="say say--cl"><span class="thin">El primer barrio de Córdoba<br class="d-br"> con</span> Crystal Lagoons.</p></div>
+        <div class="beat" data-in=".63" data-out=".79"><p class="say say--cl"><span class="thin">El primer barrio de<br class="m-br"> Córdoba<br class="d-br"> con<br class="m-br"></span> <span class="cl-mark" role="img" aria-label="Crystal Lagoons®"></span><b class="cl-t">Crystal Lagoons<span class="reg" aria-label="marca registrada">®</span></b></p></div>
         <div class="beat beat--sie" data-in=".86" data-out="1"><p class="say"><span class="thin">Vivir y</span> sentirte vivo.</p><p>El reflejo de lo que elegís para tu vida está acá, en nuestro barrio.</p></div>
       </div>
       <!-- Portada: encima del vuelo; se va con la transición elegida. -->
@@ -547,7 +730,7 @@
   <!-- 4 · El choque ("Solías buscar…") salió de la página: queda aparte en Figma (v6 lo conserva). -->
 
   <!-- 5 · Mantenimiento eficiente y ecológico (pedido del cliente; la interna queda para después). -->
-  <section class="tec5 wave-top" data-tema="maq" id="mantenimiento" data-scene data-steps="4" data-nav="dark" aria-labelledby="tec-t">
+  <section class="tec5" data-tema="maq" id="mantenimiento" data-scene data-step="0" data-nav="brick" aria-labelledby="tec-t">
     <div class="stage">
       <div class="media tec-shots">
         <video data-auto data-k="0" muted loop playsinline preload="none" poster="assets/img/v6/v6-tec-panel.jpg" aria-label="Un técnico controla la calidad del agua en el panel de la sala de máquinas"><source src="assets/video/v6/v6-tec-panel.mp4" type="video/mp4"></video>
@@ -556,15 +739,15 @@
       </div>
       <div class="tec5-in wrap">
         <h2 id="tec-t"><span class="thin">Mantenimiento</span>eficiente y ecológico.</h2>
-        <div class="steps">
-          <div class="lead2"><p><b>Mejor calidad</b>Cumple con los estándares internacionales físico-químicos y microbiológicos más exigentes de calidad del agua.</p></div>
+        <div class="steps" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Datos del mantenimiento: deslizá hacia el costado">
+          <div class="lead2"><p><b>Mejor calidad</b>Nuestra laguna cumple con los estándares internacionales físico-químicos y microbiológicos más exigentes de calidad del agua.</p></div>
           <div class="fig"><p class="k"><span class="n" data-t="100">100</span><span class="u">veces</span></p><h3>Menos químicos</h3><p>Utiliza hasta 100 veces menos químicos que los tratamientos convencionales de piscinas.</p></div>
           <div class="fig"><p class="k"><span class="n" data-t="2">2</span><span class="u">%</span></p><h3>Menos energía</h3><p>Consume solo un 2% de la energía necesaria, comparado con sistemas de filtración convencionales en piscinas.</p></div>
-          <div class="fig"><p class="k"><span class="n" data-t="33">33</span><span class="u">veces</span></p><h3>Bajo consumo</h3><p>Requiere hasta 33 veces menos agua que un campo de golf y 40% menos agua que un parque del mismo tamaño.</p></div>
+          <div class="fig"><p class="k"><span class="n" data-t="33">33</span><span class="u">veces</span></p><h3>Bajo consumo</h3><p>Requiere hasta 33 veces menos agua que un campo de golf y 40% menos que un parque del mismo tamaño.</p></div>
         </div>
         <div class="row5">
           <span class="ticks" role="group" aria-label="Datos del mantenimiento"><button type="button" aria-label="Ir a: Mejor calidad"><i></i></button><button type="button" aria-label="Ir a: 100 veces menos químicos"><i></i></button><button type="button" aria-label="Ir a: 2% de la energía"><i></i></button><button type="button" aria-label="Ir a: 33 veces menos agua"><i></i></button></span>
-          <a class="btn btn--line saber" href="#mantenimiento">Saber más
+          <a class="btn btn--line saber" href="laguna.html"><span class="roll"><span>Saber más</span><span aria-hidden="true">Saber más</span></span>
             <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#arrow-ico"/></svg></a>
         </div>
       </div>
@@ -572,10 +755,10 @@
   </section>
 
   <!-- 6 · Amenities: foto cenital de la laguna con banderitas; la foto se acerca/aleja con el scroll. -->
-  <section class="amen" data-tema="verde" id="amenities" data-scene data-nav="dark" aria-labelledby="amen-t">
+  <section class="amen" data-tema="verde" id="amenities" data-scene data-nav="teal" aria-labelledby="amen-t">
     <div class="stage">
       <div class="canvas">
-        <img src="assets/img/v4/amenities.jpg" srcset="assets/img/v4/amenities-1280.jpg 1280w, assets/img/v4/amenities.jpg 2400w" sizes="(max-width: 767px) 1600px, 100vw" width="2400" height="1348" loading="lazy"
+        <img src="assets/img/v19/amenities.jpg" srcset="assets/img/v19/amenities-1280.jpg 1280w, assets/img/v19/amenities.jpg 2000w" sizes="(max-width: 767px) 1600px, 100vw" width="2000" height="1125" loading="lazy"
           alt="Vista cenital de la laguna turquesa de Acquavista con sus playas de arena, el muelle, los espacios verdes y las bicisendas alrededor">
           <div class="shade"></div>
           <span class="flag" data-al="r" style="--x:19.47%;--y:53.77%" aria-hidden="true"><i></i><b><em>1</em>Playa de arena y juegos playeros</b></span>
@@ -586,13 +769,13 @@
           <span class="flag" data-al="r" style="--x:78.07%;--y:56.66%" aria-hidden="true"><i></i><b><em>6</em>Espacio de usos múltiples</b></span>
           <span class="flag" data-al="r" style="--x:77.40%;--y:45.00%" aria-hidden="true"><i></i><b><em>7</em>Piscinas</b></span>
       </div>
-      <h2 id="amen-t">Todo eso, a cuadras<br class="d-br"> de tu casa.</h2>
+      <h2 id="amen-t">Todo eso,<br class="m-br"> a cuadras<br class="d-br"> de tu casa.</h2>
       <ol class="sr"><li>Playa de arena y juegos playeros</li><li>Espacios verdes</li><li>Playa de arena</li><li>Bicisendas</li><li>Muelle: kayak, paddle y vela</li><li>Espacio de usos múltiples</li><li>Piscinas</li></ol>
     </div>
   </section>
 
   <!-- 7 · Cierre con WhatsApp y correo, sin contenedor -->
-  <section class="cierre" data-tema="admin" id="visita" data-nav="light" aria-labelledby="cierre-t">
+  <section class="cierre" data-tema="admin" id="visita" data-nav="solid" aria-labelledby="cierre-t">
     <div class="media">
       <video data-auto muted loop playsinline preload="none" poster="assets/img/v7/v7-cierre.jpg" aria-label="Al atardecer, una persona rema en paddle sobre la laguna; el dron se aleja y aparece la laguna entera con las sierras de fondo">
         <source src="assets/video/v7/v7-cierre.mp4" type="video/mp4">
@@ -610,7 +793,7 @@
   </section>
 </main>
 
-<footer class="pie wave-top" data-tema="admin" data-nav="dark">
+<footer class="pie wave-top" data-tema="admin" data-nav="solid">
   <div class="wrap">
     <div class="pie-top">
       <p><b>Dónde</b><a href="https://www.google.com/maps/place/Acquavista+-+Villa+Residencial/@-31.4443839,-64.3258259,2829m/data=!3m1!1e3!4m6!3m5!1s0x94329ff6e113225b:0x9155fe3ec3c90fd9!8m2!3d-31.4401918!4d-64.3219908!16s%2Fg%2F11c1xhy1ly?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">RN20 Km. 718, Malagueño, Córdoba</a></p>

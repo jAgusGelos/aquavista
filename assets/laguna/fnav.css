@@ -1,0 +1,60 @@
+/* Acquavista · Menú flotante de la landing, copiado para las internas (siempre visible, no se esconde al scrollear).
+   Origen: assets/v3.css (menú flotante) + ajustes de la v16 (pesos, hover del CTA, rótulo corto). */
+.fnav {
+  position: fixed; z-index: 50; top: clamp(12px, 2vw, 22px); left: 50%; translate: -50% 0;
+  display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 18px; border-radius: 999px;
+  width: max-content; max-width: calc(100vw - 24px);
+  font-size: 15px; font-weight: 600;
+  color: var(--marino); background: rgb(255 255 255 / .62);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55), 0 10px 30px -12px rgb(26 29 61 / .35);
+  transition: color 320ms var(--ease-out), background-color 320ms var(--ease-out), box-shadow 320ms var(--ease-out), translate 420ms var(--ease-out);
+}
+.fnav[data-tone="dark"] { color: var(--arena); background: rgb(26 29 61 / .55); box-shadow: inset 0 0 0 1px rgb(255 234 197 / .16), 0 10px 30px -12px rgb(0 0 0 / .4); }
+.fnav-logo { display: block; width: 128px; height: 24px; margin-right: 10px; }
+.fnav-logo .logo { width: 100%; height: 100%; }
+.fnav ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.fnav ul a, .fnav-menu { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; text-decoration: none; transition: background-color 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .fnav ul a:hover { background: rgb(36 40 81 / .08); }
+  .fnav[data-tone="dark"] ul a:hover { background: rgb(255 234 197 / .12); }
+}
+.fnav ul a[aria-current="true"] { background: rgb(36 40 81 / .1); }
+.fnav[data-tone="dark"] ul a[aria-current="true"] { background: rgb(255 234 197 / .16); }
+.fnav-cta { margin-left: 6px; min-height: 44px; padding: 0 18px; font-size: 15px; background: var(--marino); color: var(--arena); transition: background-color 320ms var(--ease-out), color 320ms var(--ease-out), transform 160ms var(--ease-out); }
+.fnav[data-tone="dark"] .fnav-cta { background: var(--arena); color: var(--marino); }
+.fnav-cta svg { width: 18px; height: 18px; }
+.fnav-menu { display: none; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.fnav-menu:active { transform: scale(.97); }
+@media (max-width: 899px) {
+  .fnav { padding-left: 14px; gap: 2px; }
+  .fnav-logo { width: 104px; height: 20px; margin-right: 4px; }
+  .fnav-menu { display: inline-flex; }
+  .fnav ul {
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; padding: 8px; border-radius: 22px;
+    background: inherit; -webkit-backdrop-filter: inherit; backdrop-filter: inherit; box-shadow: inherit;
+    opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: 50% 0; pointer-events: none;
+    transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+  .fnav ul a { min-height: 48px; width: 100%; }
+  .fnav.open ul { opacity: 1; transform: none; pointer-events: auto; }
+  .fnav-cta { padding: 0 14px; }
+}
+@media (max-width: 380px) { .fnav-cta .t { display: none; } .fnav-cta { width: 44px; padding: 0; justify-content: center; } }
+@media (min-width: 768px) {
+  .fnav ul a { font-weight: 300; }
+  .fnav ul a[aria-current="true"], .fnav-cta { font-weight: 500; }
+}
+.fnav ul a { color: inherit; }
+@media (hover: hover) and (pointer: fine) {
+  .fnav:not([data-tone="dark"]) .fnav-cta:hover { background: var(--marino-900); }
+  .fnav[data-tone="dark"] .fnav-cta:hover { background: #fff; }
+}
+.fnav-cta .t-s { display: none; }
+@media (max-width: 380px) {
+  .fnav .fnav-cta { width: auto; padding: 0 14px; gap: 6px; }
+  .fnav .fnav-cta .t.roll { display: none; }
+  .fnav .fnav-cta .t-s { display: inline; }
+}
+/* Interna de fondo claro: el desplegable en mobile va casi opaco para que no se lea el texto de abajo */
+@media (max-width: 899px) { .fnav ul { background: rgb(255 255 255 / .96); } }

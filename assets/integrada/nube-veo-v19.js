@@ -1,3 +1,5 @@
+// Nube Veo v19 (= v15 con carga de grueso a fino: primero 1 de cada 8 cuadros, después 1 de cada 4, 2 y todos,
+// y mezcla entre los dos cuadros cargados más cercanos; así, aunque falten cuadros, la nube nunca se traba).
 // Nube Veo v15 (= nube-veo-v13, pero sin video: una secuencia de cuadros precargados).
 // Un video no se adelanta cuadro a cuadro de forma pareja (cada salto lo tiene que decodificar el
 // navegador, y mientras tanto la imagen queda quieta). Acá cada cuadro ya está listo en memoria y,
@@ -16,11 +18,15 @@
 
   // --- carga: en orden, de a 6, empezando ya (la portada da tiempo de sobra: son ~2 MB) ---
   const imgs = new Array(N).fill(null);
+  // orden de carga: de grueso a fino (cada 8, cada 4, cada 2, el resto)
+  const order = []; const seen = new Set();
+  for (const step of [8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
+  if (!seen.has(N - 1)) order.splice(1, 0, N - 1);
   let next = 0;
   const pump = () => {
-    if (next >= N) return;
-    const i = next++, im = new Image();
-    im.decoding = "async";
+    if (next >= order.length) return;
+    const i = order[next++], im = new Image();
+    im.decoding = "async"; try { im.fetchPriority = next < 30 ? "high" : "auto"; } catch (e) {}
     // ImageBitmap: el cuadro queda decodificado y listo para la placa de video (subirlo es casi gratis)
     const done = (bm) => { imgs[i] = bm; if (D > 0.001 && !raf) raf = requestAnimationFrame(draw); pump(); };
     im.onload = () => {
@@ -112,10 +118,14 @@
     // un segundo suavizado, corto: absorbe los saltos de la rueda del mouse sin sentirse atrasado
     F = F < 0 ? target : F + (target - F) * (1 - Math.exp(-dt * 14));
     if (Math.abs(target - F) < 0.01) F = target;
-    let i0 = Math.floor(F), i1 = Math.min(N - 1, i0 + 1), m = F - i0;
-    const a = near(i0), b = near(i1);
+    // los dos cuadros cargados que rodean la posición (si faltan intermedios, se mezcla entre los que hay)
+    let i0 = -1, i1 = -1;
+    for (let k = Math.floor(F); k >= 0; k--) if (imgs[k]) { i0 = k; break; }
+    for (let k = Math.ceil(F); k < N; k++) if (imgs[k]) { i1 = k; break; }
+    if (i0 < 0) i0 = i1; if (i1 < 0) i1 = i0;
+    const a = i0;
+    let m = i1 > i0 ? (F - i0) / (i1 - i0) : 0;
     if (a >= 0) {
-      if (a !== i0 || b !== i1) { i0 = a; i1 = b; m = a === b ? 0 : m; }
       canvas.style.visibility = "visible";
       resize();
       const sa = bind(i0, i1), sb = bind(i1, i0);

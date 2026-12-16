@@ -1,0 +1,67 @@
+/* Acquavista · Interna "La laguna" (tres opciones tranquilas).
+   Marino + arena de base, celeste como único acento (todo lo de laguna).
+   Sin radios en superficies; píldora sólo en controles. */
+
+body { margin: 0; font-family: Switzer, system-ui, sans-serif; background: var(--marino-900); color: var(--arena); -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+img { display: block; max-width: 100%; }
+:root { --m: clamp(16px, 5vw, 72px); --focus: var(--arena); --focus-halo: var(--marino-900); }
+
+/* ---------- Barra superior: logo, volver, CTA ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 16px var(--m); pointer-events: none; }
+.top > * { pointer-events: auto; }
+.top .logo { width: 132px; aspect-ratio: 1400 / 231; color: var(--arena); }
+.top .back { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; color: var(--arena); text-decoration: none; font-weight: 500; border-radius: 999px; transition: background-color 200ms var(--ease-out), transform 160ms var(--ease-out); }
+.top .back svg { width: 18px; height: 18px; transform: scaleX(-1); }
+@media (hover: hover) and (pointer: fine) { .top .back:hover { background: rgb(255 234 197 / .12); } }
+.top .btn { padding: 12px 18px; font-size: 15px; min-height: 44px; }
+@media (max-width: 520px) { .top .back .roll { display: none; } .top .btn .t { display: none; } .top .btn { padding: 12px; } }
+
+/* ---------- Tipografía ---------- */
+h1 { margin: 0; font-size: clamp(34px, 4.2vw, 64px); line-height: 1; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+h1 .thin, h2 .thin { font-weight: 400; }
+.lede { margin: 0; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; max-width: 46ch; color: rgb(255 234 197 / .86); }
+.fig { display: flex; align-items: baseline; gap: .12em; margin: 0; font-weight: 700; letter-spacing: -0.03em; line-height: .9; color: #8fd3ea; }
+.fig .u { font-size: .3em; letter-spacing: 0; font-weight: 600; }
+.kicker { margin: 0; font-size: 15px; font-weight: 600; color: #8fd3ea; }
+.body { margin: 0; font-size: 16px; line-height: 1.55; color: rgb(255 234 197 / .86); max-width: 52ch; }
+.cl { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgb(255 234 197 / .7); }
+.cl .logo { width: 150px; aspect-ratio: 900 / 176; color: var(--arena); opacity: .9; }
+
+/* ---------- Media con cross-fade ---------- */
+.shots { position: relative; overflow: hidden; background: var(--marino); }
+.shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms var(--ease-out), transform 1200ms var(--ease-out); transform: scale(1.04); }
+.shots img.on { opacity: 1; transform: none; }
+.shots::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+
+/* Paneles que cambian */
+[data-panel] { display: none; }
+[data-panel].on { display: grid; animation: panel-in 420ms var(--ease-out) both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .shots img { transition: opacity 200ms linear; transform: none; }
+  [data-panel].on { animation: none; }
+}
+
+/* Pie mínimo */
+.mini-pie { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 14px; color: rgb(255 234 197 / .6); }
+.mini-pie a { color: inherit; }
+
+/* Hover "texto que rueda" (el mismo de la landing, variante C de hover-botones): la palabra sale hacia
+   arriba y entra la misma desde abajo. El ícono queda quieto. Sirve para botones, Volver y títulos de lista. */
+.roll { position: relative; display: inline-block; overflow: hidden; line-height: 1.15; vertical-align: middle; }
+.roll > span { display: block; transition: transform 300ms var(--ease-out); }
+.roll > span + span { position: absolute; left: 0; top: 0; transform: translateY(105%); }
+@media (hover: hover) and (pointer: fine) {
+  a:hover .roll > span:first-child, button:hover .roll > span:first-child { transform: translateY(-105%); }
+  a:hover .roll > span + span, button:hover .roll > span + span { transform: translateY(0); }
+}
+a:focus-visible .roll > span:first-child, button:focus-visible .roll > span:first-child { transform: translateY(-105%); }
+a:focus-visible .roll > span + span, button:focus-visible .roll > span + span { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .roll > span { transition: none; } }
+
+/* Volver con borde: un control como los demás, no texto suelto */
+.top .back { box-shadow: inset 0 0 0 1.5px rgb(255 234 197 / .45); padding: 0 16px; }
+.top .back:active { transform: scale(0.97); }
+@media (max-width: 520px) { .top .back { width: 44px; padding: 0; justify-content: center; } }
