@@ -1,4 +1,4 @@
-/* B · Vuelo v14 (= v13 + responsive en notebooks: tamaños limitados por el alto de la pantalla). v13 (= v12 + transición con video de Veo 3.1: la nube baja hasta el kayak movida por el scroll). v12 (= v11 + nube real: la portada se va entre nubes de video, dos clips para comparar). v11 (= v10 + momentos con más barrio, titulares del vuelo sobre su toma, nube más fluida). v10 (= v9 + altímetro y banderines nuevos de Figma, loader de entrada, sin barra de color ni calles de hormigón). v9 (= v8 + color con significado e hilo de color; calles de hormigón en amenities). v8 (= v7 con los ajustes de tipografía de Figma) (base v6; nube más larga y suave, subida kayak → laguna → sierras con el spot 06 al revés): la portada se va con una máscara (nubes, ola o círculo) y el dron sólo sube; altímetro a la derecha,
+/* B · Vuelo v15 (= v14 + nube de Veo como secuencia de cuadros: el scroll la mueve sin saltos). v14 (= v13 + responsive en notebooks: tamaños limitados por el alto de la pantalla). v13 (= v12 + transición con video de Veo 3.1: la nube baja hasta el kayak movida por el scroll). v12 (= v11 + nube real: la portada se va entre nubes de video, dos clips para comparar). v11 (= v10 + momentos con más barrio, titulares del vuelo sobre su toma, nube más fluida). v10 (= v9 + altímetro y banderines nuevos de Figma, loader de entrada, sin barra de color ni calles de hormigón). v9 (= v8 + color con significado e hilo de color; calles de hormigón en amenities). v8 (= v7 con los ajustes de tipografía de Figma) (base v6; nube más larga y suave, subida kayak → laguna → sierras con el spot 06 al revés): la portada se va con una máscara (nubes, ola o círculo) y el dron sólo sube; altímetro a la derecha,
    banderitas de amenities que aparecen en secuencia. Sin movimiento reducido: no corre. */
 (() => {
   if (!document.documentElement.classList.contains("mo")) return;
@@ -145,6 +145,16 @@
   const sync = () => items.forEach((el, i) => el.classList.toggle("in", String(i) === tec.dataset.step));
   new MutationObserver(sync).observe(tec, { attributes: true, attributeFilter: ["data-step"] });
   sync();
+  // v15: las barritas llevan a su dato (al medio del tramo de scroll de ese paso)
+  const ticks = [...tec.querySelectorAll(".ticks button")], n = items.length;
+  const mark = () => ticks.forEach((b, i) => b.setAttribute("aria-current", String(String(i) === tec.dataset.step)));
+  new MutationObserver(mark).observe(tec, { attributes: true, attributeFilter: ["data-step"] });
+  mark();
+  ticks.forEach((b, i) => b.addEventListener("click", () => {
+    const top = tec.getBoundingClientRect().top + scrollY, span = tec.offsetHeight - innerHeight;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: Math.round(top + span * (i + .5) / n), behavior: reduce ? "auto" : "smooth" });
+  }));
 })();
 
 
@@ -158,12 +168,15 @@
   const nr = document.querySelector("[data-nube-real]");
   if (nr) {
     if (real) {
-      const v = nr.querySelector("video");
-      v.src = veo ? "assets/video/v13/v13-nube-veo.mp4" : `assets/video/v12/v12-nube-${mode === "real1" ? "golden" : "loop"}.mp4`;
-      if (veo) v.loop = false;
-      v.preload = "auto"; v.load();
+      // v15: la nube de Veo es una secuencia de cuadros (no un video), así el scroll la mueve sin saltos
+      if (veo) window.__nubeFrames = { base: "assets/img/v15/nube/", n: 197 };
+      else {
+        const v = nr.querySelector("video");
+        v.src = `assets/video/v12/v12-nube-${mode === "real1" ? "golden" : "loop"}.mp4`;
+        v.preload = "auto"; v.load();
+      }
       const sc = document.createElement("script");
-      sc.src = veo ? "assets/integrada/nube-veo-v13.js" : "assets/integrada/nube-real-v12.js";
+      sc.src = veo ? "assets/integrada/nube-veo-v15.js" : "assets/integrada/nube-real-v12.js";
       document.body.append(sc);
     } else nr.remove();
   }

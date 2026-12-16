@@ -208,10 +208,17 @@
   .tec5 .lead2 b { display: block; font-size: clamp(26px, calc(2.6 * var(--vu)), 40px); letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 12px; }
   .tec5 .lead2 b::before { content: ""; display: block; width: 44px; height: 3px; background: var(--naranja); margin-bottom: 18px; }
   .tec5 .row5 { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-  .tec5 .ticks { display: flex; gap: 6px; }
-  .tec5 .ticks i { width: 22px; height: 3px; background: rgb(255 234 197 / .35); transition: background-color 300ms var(--ease-out); }
-  .tec5[data-step="0"] .ticks i:nth-child(-n+1), .tec5[data-step="1"] .ticks i:nth-child(-n+2),
-  .tec5[data-step="2"] .ticks i:nth-child(-n+3), .tec5[data-step="3"] .ticks i:nth-child(-n+4) { background: var(--naranja); }
+  /* v15: cada barrita es un botón que lleva a su dato (área de clic de 44px, la barra sigue de 3px) */
+  .tec5 .ticks { display: flex; gap: 0; margin-inline: -3px; }
+  .tec5 .ticks button { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 34px; height: 44px; padding-inline: 3px; cursor: pointer; }
+  .tec5 .ticks i { width: 100%; height: 3px; background: rgb(255 234 197 / .35); transition: background-color 300ms var(--ease-out), transform 200ms var(--ease-out); }
+  .tec5[data-step="0"] .ticks button:nth-child(-n+1) i, .tec5[data-step="1"] .ticks button:nth-child(-n+2) i,
+  .tec5[data-step="2"] .ticks button:nth-child(-n+3) i, .tec5[data-step="3"] .ticks button:nth-child(-n+4) i { background: var(--naranja); }
+  @media (hover: hover) and (pointer: fine) { .tec5 .ticks button:hover i { transform: scaleY(2); background: rgb(255 234 197 / .7); } }
+  .tec5[data-step="0"] .ticks button:nth-child(-n+1):hover i, .tec5[data-step="1"] .ticks button:nth-child(-n+2):hover i,
+  .tec5[data-step="2"] .ticks button:nth-child(-n+3):hover i, .tec5[data-step="3"] .ticks button:nth-child(-n+4):hover i { background: var(--naranja); }
+  .tec5 .ticks button:focus-visible { outline: 2px solid var(--arena); outline-offset: -6px; }
+  @media (prefers-reduced-motion: reduce) { .tec5 .ticks i { transition: none; } }
   :root:not(.mo) .tec5 .ticks { display: none; }
   .mo .tec5 { height: 420vh; }
   @media (max-width: 767px) { .mo .tec5 { height: 340vh; } .tec5 .media::after { background: linear-gradient(180deg, rgb(26 29 61 / .3) 0%, rgb(26 29 61 / .2) 30%, rgb(26 29 61 / .82) 100%); } }
@@ -556,7 +563,7 @@
           <div class="fig"><p class="k"><span class="n" data-t="33">33</span><span class="u">veces</span></p><h3>Bajo consumo</h3><p>Requiere hasta 33 veces menos agua que un campo de golf y 40% menos agua que un parque del mismo tamaño.</p></div>
         </div>
         <div class="row5">
-          <span class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="ticks" role="group" aria-label="Datos del mantenimiento"><button type="button" aria-label="Ir a: Mejor calidad"><i></i></button><button type="button" aria-label="Ir a: 100 veces menos químicos"><i></i></button><button type="button" aria-label="Ir a: 2% de la energía"><i></i></button><button type="button" aria-label="Ir a: 33 veces menos agua"><i></i></button></span>
           <a class="btn btn--line saber" href="#mantenimiento">Saber más
             <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#arrow-ico"/></svg></a>
         </div>
