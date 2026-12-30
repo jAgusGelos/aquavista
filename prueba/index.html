@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acquavista · prueba</title>
 <meta name="description" content="Acquavista, el primer barrio de Córdoba con Crystal Lagoons. No es un render. Es la realidad. Agendá tu visita.">
 <link rel="stylesheet" href="../assets/base.css">
@@ -468,7 +468,7 @@
     .momentos .tile figcaption { font-size: 17px; padding: 36px 16px 14px; }
     .tec5 .fig .k { font-size: clamp(64px, 19vw, 88px); letter-spacing: -0.02em; align-items: baseline; gap: .08em; }
     .tec5 .fig .k .u { font-size: .26em; margin-top: 0; letter-spacing: 0; }
-    .amen h2 { top: auto; bottom: 72px; max-width: 11ch; }
+    .amen h2 { top: auto; bottom: calc(72px + env(safe-area-inset-bottom)); max-width: 11ch; }
     .amen .shade { background: linear-gradient(0deg, rgb(26 29 61 / .7), rgb(26 29 61 / 0) 30%), linear-gradient(180deg, rgb(26 29 61 / .35), rgb(26 29 61 / 0) 18%); }
   }
 
@@ -622,25 +622,13 @@
     .cierre .calm > span { max-width: none; }
     .cierre .calm .thin { display: none; }
   }
-  /* v22 · iPhone/Safari: el fondo de cada escena llega hasta los bordes de la pantalla (debajo de la hora y de la barra de Safari).
-     Con viewport-fit=cover la página arranca en el borde de arriba; todo lo demás se corre --sat para quedar donde estaba.
-     En compu y en Android env() vale 0, así que no cambia nada. */
-  :root { --sat: env(safe-area-inset-top, 0px); --sab: env(safe-area-inset-bottom, 0px); }
-  html { scroll-padding-top: var(--sat); }
-  .fnav { top: calc(clamp(12px, 2vw, 22px) + var(--sat)); }
-  .cmp { top: calc(88px + var(--sat)); }
-  .alt { margin-top: calc(var(--sat) / 2); }
-  @media (max-width: 767px) { .alt { margin-top: var(--sat); } }
-  @media (hover: none) and (pointer: coarse) {
-    .mo [data-scene] > .stage {
-      --k: clamp(0, var(--p, 0) * 100000, 1);
-      --et: calc(var(--sat) * var(--k));
-      --eb: calc(100lvh - 100dvh + var(--sab) + 40px);
-      top: var(--sat); height: calc(100dvh - var(--sat));
-      overflow: visible; clip-path: inset(calc(-1 * var(--et)) 0 calc(-1 * var(--eb)) 0);
-    }
-    .mo .flight--1 > .stage { --k: 1; }
-    .mo [data-scene] > .stage > :is(.media, .fog-gl, .nube-real) { inset: calc(-1 * var(--et)) 0 calc(-1 * var(--eb)) 0; height: auto; }
+  /* v22 · iPhone: Safari pinta la franja de la hora y la de su barra con el color de lo que está fijo en el borde.
+     Estas dos líneas de 1px en azul marino hacen que siempre las pinte de ese color (en vez de celeste o blanco según la sección).
+     Solo en iOS (-webkit-touch-callout); en compu y Android no aparecen. */
+  .safari-tint { display: none; }
+  @supports (-webkit-touch-callout: none) {
+    .safari-tint { display: block; position: fixed; left: 0; right: 0; height: 1px; background: #1a1d3d; z-index: 2147483000; pointer-events: none; }
+    .safari-tint--t { top: 0; } .safari-tint--b { bottom: 0; }
   }
 </style>
 </head>
@@ -848,5 +836,6 @@
 <script src="../assets/v3.js"></script>
 <script src="../assets/integrada/niebla-v11.js"></script>
 <script src="b-vuelo.js"></script>
+<i class="safari-tint safari-tint--t" aria-hidden="true"></i><i class="safari-tint safari-tint--b" aria-hidden="true"></i>
 </body>
 </html>
