@@ -347,6 +347,10 @@
     box-shadow: 0 8px 22px rgb(26 29 61 / .5); transform-origin: 17px 100%; }
   .flag[data-al="l"] b { left: auto; right: -17px; transform-origin: calc(100% - 17px) 100%; }
   .flag em { font-size: 12px; font-weight: 700; background: #fff; color: var(--marino); box-shadow: inset 0 0 0 2.5px var(--turquesa); }
+  /* v21: en desktop el número queda centrado por su dibujo (no por la caja de la letra, que lo bajaba) */
+  /* v21: en desktop el número es su dibujo de Switzer, centrado exacto en el círculo (no depende de cómo cada navegador ubica la letra) */
+  .flag em .dg { display: none; width: 22px; height: 22px; fill: currentColor; }
+  @media (min-width: 768px) { .flag em .fn { display: none; } .flag em .dg { display: block; } }
   .flag i { background: var(--turquesa); }
 
   /* Loader de entrada (del prototipo integrado): pantalla marino, el isotipo se dibuja de izquierda a derecha
@@ -623,7 +627,7 @@
     <li><a href="#amenities">Amenities</a></li>
     <li><a href="#visita">Contacto</a></li>
   </ul>
-  <a class="btn fnav-cta" href="https://wa.me/549XXXXXXXXXX?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20Acquavista" target="_blank" rel="noopener">
+  <a class="btn fnav-cta" href="https://wa.me/5493512190718?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20Acquavista" target="_blank" rel="noopener">
     <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#wa-ico"/></svg><span class="t roll"><span>Agendá tu visita</span><span aria-hidden="true">Agendá tu visita</span></span><span class="t-s">Consultas</span><span class="sr"> por WhatsApp</span>
   </a>
 </nav>
@@ -675,7 +679,7 @@
         </div>
         <div class="hero-in wrap">
           <h1 id="h1"><span class="ln thin">No es un render.</span><span class="ln bold">Es la realidad.</span></h1>
-          <a class="btn" href="https://wa.me/549XXXXXXXXXX?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20Acquavista" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#wa-ico"/></svg><span class="roll"><span>Agendá tu visita</span><span aria-hidden="true">Agendá tu visita</span></span></a>
+          <a class="btn" href="https://wa.me/5493512190718?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20Acquavista" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#wa-ico"/></svg><span class="roll"><span>Agendá tu visita</span><span aria-hidden="true">Agendá tu visita</span></span></a>
         </div>
       </div>
       <span class="ring" data-ring aria-hidden="true"></span>
@@ -761,16 +765,15 @@
         <img src="assets/img/v19/amenities.jpg" srcset="assets/img/v19/amenities-1280.jpg 1280w, assets/img/v19/amenities.jpg 2000w" sizes="(max-width: 767px) 1600px, 100vw" width="2000" height="1125" loading="lazy"
           alt="Vista cenital de la laguna turquesa de Acquavista con sus playas de arena, el muelle, los espacios verdes y las bicisendas alrededor">
           <div class="shade"></div>
-          <span class="flag" data-al="r" style="--x:19.47%;--y:53.77%" aria-hidden="true"><i></i><b><em>1</em>Playa de arena y juegos playeros</b></span>
-          <span class="flag" data-al="r" style="--x:38.51%;--y:38.88%" aria-hidden="true"><i></i><b><em>2</em>Espacios verdes</b></span>
-          <span class="flag" data-al="r" style="--x:48.19%;--y:56.22%" aria-hidden="true"><i></i><b><em>3</em>Playa de arena</b></span>
-          <span class="flag" data-al="r" style="--x:59.80%;--y:35.77%" aria-hidden="true"><i></i><b><em>4</em>Bicisendas</b></span>
-          <span class="flag" data-al="d" style="--x:69.66%;--y:60.6%" aria-hidden="true"><i></i><b><em>5</em>Muelle: kayak, paddle y vela</b></span>
-          <span class="flag" data-al="r" style="--x:78.07%;--y:56.66%" aria-hidden="true"><i></i><b><em>6</em>Espacio de usos múltiples</b></span>
-          <span class="flag" data-al="r" style="--x:77.40%;--y:45.00%" aria-hidden="true"><i></i><b><em>7</em>Piscinas</b></span>
+          <span class="flag" data-al="r" style="--x:19.47%;--y:53.77%" aria-hidden="true"><i></i><b><em><span class="fn">1</span><svg class="dg" viewBox="-611 -1238 1833 1833"><path transform="scale(1,-1)" d="M107 -1H505V116H386V643H252V635C252 598 230 580 153 580H107V469H225V116H107Z"/></svg></em>Playa de arena</b></span>
+          <span class="flag" data-al="r" style="--x:38.51%;--y:38.88%" aria-hidden="true"><i></i><b><em><span class="fn">2</span><svg class="dg" viewBox="-632 -1246 1833 1833"><path transform="scale(1,-1)" d="M44 -1H528V116H208C271 243 529 270 529 454C529 566 448 659 294 659C152 659 58 579 41 449H195C204 503 234 535 293 535C345 535 376 505 376 452C376 313 44 324 44 37Z"/></svg></em>Espacios verdes</b></span>
+          <span class="flag" data-al="r" style="--x:59.80%;--y:35.77%" aria-hidden="true"><i></i><b><em><span class="fn">3</span><svg class="dg" viewBox="-630 -1238 1833 1833"><path transform="scale(1,-1)" d="M549 186C549 252 521 303 456 336C508 363 532 404 532 463C532 568 448 659 292 659C150 659 54 579 37 449H190C199 503 231 535 291 535C346 535 378 506 378 461C378 427 359 384 256 384H221V273H265C368 273 395 236 395 193C395 138 357 108 290 108C223 108 188 143 178 199H24C42 66 143 -16 291 -16C460 -16 549 76 549 186Z"/></svg></em>Bicisendas</b></span>
+          <span class="flag" data-al="d" style="--x:69.66%;--y:60.6%" aria-hidden="true"><i></i><b><em><span class="fn">4</span><svg class="dg" viewBox="-622 -1238 1833 1833"><path transform="scale(1,-1)" d="M478 0V128H555V244H478V643H340L35 263V128H324V0ZM150 244 324 468V244Z"/></svg></em>Muelle: kayak, paddle y vela</b></span>
+          <span class="flag" data-al="r" style="--x:78.07%;--y:56.66%" aria-hidden="true"><i></i><b><em><span class="fn">5</span><svg class="dg" viewBox="-626 -1230 1833 1833"><path transform="scale(1,-1)" d="M548 216C548 343 473 446 307 446C263 446 228 436 197 420L204 526H512V643H78L58 287L196 274C214 302 245 324 293 324C365 324 395 275 395 214C395 148 360 108 295 108C233 108 196 139 187 191H34C52 63 150 -16 296 -16C459 -16 548 85 548 216Z"/></svg></em>Espacio de usos múltiples</b></span>
+          <span class="flag" data-al="l" style="--x:76.45%;--y:45.60%" aria-hidden="true"><i></i><b><em><span class="fn">6</span><svg class="dg" viewBox="-622 -1238 1833 1833"><path transform="scale(1,-1)" d="M559 208C559 340 462 419 318 419C263 419 214 400 177 366C185 474 227 532 298 532C346 532 382 507 399 453H555C526 586 434 659 304 659C132 659 30 535 30 321C30 94 142 -16 308 -16C453 -16 559 69 559 208ZM303 108C243 108 205 143 205 202C205 262 243 298 303 298C363 298 402 262 402 202C402 142 364 108 303 108Z"/></svg></em>Piscinas</b></span>
       </div>
       <h2 id="amen-t">Todo eso,<br class="m-br"> a cuadras<br class="d-br"> de tu casa.</h2>
-      <ol class="sr"><li>Playa de arena y juegos playeros</li><li>Espacios verdes</li><li>Playa de arena</li><li>Bicisendas</li><li>Muelle: kayak, paddle y vela</li><li>Espacio de usos múltiples</li><li>Piscinas</li></ol>
+      <ol class="sr"><li>Playa de arena</li><li>Espacios verdes</li><li>Bicisendas</li><li>Muelle: kayak, paddle y vela</li><li>Espacio de usos múltiples</li><li>Piscinas</li></ol>
     </div>
   </section>
 
@@ -786,7 +789,7 @@
       <h2 id="cierre-t"><span class="thin">Vivir y sentirte vivo</span> empieza en Acquavista.</h2>
       <div class="calm" aria-hidden="true"><span><span class="thin" style="font-weight:400">Vivir y sentirte vivo</span> empieza en Acquavista.</span></div>
       <div class="contact">
-        <a class="btn" href="https://wa.me/549XXXXXXXXXX?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20Acquavista" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#wa-ico"/></svg><span class="roll"><span>WhatsApp</span><span aria-hidden="true">WhatsApp</span></span></a>
+        <a class="btn" href="https://wa.me/5493512190718?text=Hola%2C%20quiero%20agendar%20una%20visita%20a%20Acquavista" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#wa-ico"/></svg><span class="roll"><span>WhatsApp</span><span aria-hidden="true">WhatsApp</span></span></a>
         <a class="btn btn--line" href="mailto:hola@acquavista.ar?subject=Quiero%20conocer%20Acquavista"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#mail-ico"/></svg><span class="roll"><span>hola@acquavista.ar</span><span aria-hidden="true">hola@acquavista.ar</span></span></a>
       </div>
     </div>
