@@ -77,6 +77,10 @@
   .tile { margin: 0; display: grid; gap: 12px; flex: none; }
   .tile .ph { position: relative; overflow: hidden; background: var(--agua-100); }
   .tile video { width: 100%; height: 100%; object-fit: cover; }
+  /* v21: la foto queda siempre debajo; el video aparece recién cuando arranca (en iPhone con ahorro de batería o desde WhatsApp/Instagram el video no carga y antes quedaba vacío) */
+  .tile .ph > img, .tile .ph > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile .ph > video { opacity: 0; transition: opacity .4s ease; }
+  .tile .ph.on > video { opacity: 1; }
   .tile { position: relative; }
   .tile figcaption {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 40px 18px 16px;
@@ -453,7 +457,12 @@
   }
   @media (max-width: 767px) {
     .momentos .stage { align-content: center; gap: clamp(20px, 3.5svh, 32px); padding-block: 92px 32px; }
-    .momentos .tile .ph { width: auto; height: clamp(300px, 54svh, 500px); }
+    /* v21: ancho explícito (alto × proporción). Antes era "auto" y en iPhone (Safari/Chrome) quedaba en 0 hasta que cargaba el video */
+    .momentos .tile .ph { --h: clamp(300px, 54svh, 500px); height: var(--h); aspect-ratio: auto; }
+    .momentos .t1 .ph, .momentos .t5 .ph { width: calc(var(--h) * .8); }
+    .momentos .t2 .ph, .momentos .t6 .ph { width: calc(var(--h) * 1.6); }
+    .momentos .t3 .ph, .momentos .t7 .ph { width: calc(var(--h) * .75); }
+    .momentos .t4 .ph, .momentos .t8 .ph { width: var(--h); }
     .momentos .track { align-items: center; }
     .momentos .tile figcaption { font-size: 17px; padding: 36px 16px 14px; }
     .tec5 .fig .k { font-size: clamp(64px, 19vw, 88px); letter-spacing: -0.02em; align-items: baseline; gap: .08em; }
@@ -612,6 +621,14 @@
     .cierre .calm > span { max-width: none; }
     .cierre .calm .thin { display: none; }
   }
+  /* v22 · iPhone: Safari pinta la franja de la hora y la de su barra con el color de lo que está fijo en el borde.
+     Estas dos líneas de 1px en azul marino hacen que siempre las pinte de ese color (en vez de celeste o blanco según la sección).
+     Solo en iOS (-webkit-touch-callout); en compu y Android no aparecen. */
+  .safari-tint { display: none; }
+  @supports (-webkit-touch-callout: none) {
+    .safari-tint { display: block; position: fixed; left: 0; right: 0; height: 1px; background: #1a1d3d; z-index: 2147483000; pointer-events: none; }
+    .safari-tint--t { top: 0; } .safari-tint--b { bottom: 0; }
+  }
 </style>
 </head>
 <body>
@@ -696,35 +713,35 @@
       <h2 id="mom-t" class="wrap"><span class="thin">Lo extraordinario,</span>todos los días.</h2>
       <div class="track">
         <figure class="tile t1">
-          <div class="ph"><video data-auto muted loop playsinline preload="none" poster="assets/img/v11/v11-m-bici-barrio.jpg" aria-label="Dos chicos andan en bici por una calle del barrio, con las casas de fondo"><source src="assets/video/v11/v11-m-bici-barrio.mp4" type="video/mp4"></video></div>
+          <div class="ph"><img src="assets/img/v11/v11-m-bici-barrio.jpg" alt="" aria-hidden="true" decoding="async"><video data-auto muted loop playsinline preload="none" poster="assets/img/v11/v11-m-bici-barrio.jpg" aria-label="Dos chicos andan en bici por una calle del barrio, con las casas de fondo"><source src="assets/video/v11/v11-m-bici-barrio.mp4" type="video/mp4"></video></div>
           <figcaption>En bici por el barrio</figcaption>
         </figure>
         <figure class="tile t3">
-          <div class="ph"><video data-auto muted loop playsinline preload="none" poster="assets/img/v4/v4-m-orilla.jpg" aria-label="Un padre y sus hijos corren desde la arena hacia el agua"><source src="assets/video/v4/v4-m-orilla.mp4" type="video/mp4"></video></div>
+          <div class="ph"><img src="assets/img/v4/v4-m-orilla.jpg" alt="" aria-hidden="true" decoding="async"><video data-auto muted loop playsinline preload="none" poster="assets/img/v4/v4-m-orilla.jpg" aria-label="Un padre y sus hijos corren desde la arena hacia el agua"><source src="assets/video/v4/v4-m-orilla.mp4" type="video/mp4"></video></div>
           <figcaption>Correr hasta el agua</figcaption>
         </figure>
         <figure class="tile t2">
-          <div class="ph"><video data-auto muted loop playsinline preload="none" poster="assets/img/v11/v11-m-boulevard.jpg" aria-label="Las calles curvas del barrio entre el pasto verde, con casas al fondo"><source src="assets/video/v11/v11-m-boulevard.mp4" type="video/mp4"></video></div>
+          <div class="ph"><img src="assets/img/v11/v11-m-boulevard.jpg" alt="" aria-hidden="true" decoding="async"><video data-auto muted loop playsinline preload="none" poster="assets/img/v11/v11-m-boulevard.jpg" aria-label="Las calles curvas del barrio entre el pasto verde, con casas al fondo"><source src="assets/video/v11/v11-m-boulevard.mp4" type="video/mp4"></video></div>
           <figcaption>El boulevard</figcaption>
         </figure>
         <figure class="tile t4">
-          <div class="ph"><video data-auto muted loop playsinline preload="none" poster="assets/img/v4/v4-m-kayak.jpg" aria-label="Una pareja rema en un kayak rojo sobre la laguna"><source src="assets/video/v4/v4-m-kayak.mp4" type="video/mp4"></video></div>
+          <div class="ph"><img src="assets/img/v4/v4-m-kayak.jpg" alt="" aria-hidden="true" decoding="async"><video data-auto muted loop playsinline preload="none" poster="assets/img/v4/v4-m-kayak.jpg" aria-label="Una pareja rema en un kayak rojo sobre la laguna"><source src="assets/video/v4/v4-m-kayak.mp4" type="video/mp4"></video></div>
           <figcaption>Remar en kayak</figcaption>
         </figure>
         <figure class="tile t5">
-          <div class="ph"><video data-auto muted loop playsinline preload="none" style="object-position:30% 50%" poster="assets/img/v11/v11-m-llegar.jpg" aria-label="Un auto llega por la calle arbolada hasta una casa del barrio"><source src="assets/video/v11/v11-m-llegar.mp4" type="video/mp4"></video></div>
+          <div class="ph"><img src="assets/img/v11/v11-m-llegar.jpg" alt="" aria-hidden="true" decoding="async" style="object-position:30% 50%"><video data-auto muted loop playsinline preload="none" style="object-position:30% 50%" poster="assets/img/v11/v11-m-llegar.jpg" aria-label="Un auto llega por la calle arbolada hasta una casa del barrio"><source src="assets/video/v11/v11-m-llegar.mp4" type="video/mp4"></video></div>
           <figcaption>Llegar a casa</figcaption>
         </figure>
         <figure class="tile t6">
-          <div class="ph"><video data-auto muted loop playsinline preload="none" poster="assets/img/v4/v4-m-paddle.jpg" aria-label="Paddle en la laguna, de cerca y al atardecer"><source src="assets/video/v4/v4-m-paddle.mp4" type="video/mp4"></video></div>
+          <div class="ph"><img src="assets/img/v4/v4-m-paddle.jpg" alt="" aria-hidden="true" decoding="async"><video data-auto muted loop playsinline preload="none" poster="assets/img/v4/v4-m-paddle.jpg" aria-label="Paddle en la laguna, de cerca y al atardecer"><source src="assets/video/v4/v4-m-paddle.mp4" type="video/mp4"></video></div>
           <figcaption>Paddle al atardecer</figcaption>
         </figure>
         <figure class="tile t7">
-          <div class="ph"><video data-auto muted loop playsinline preload="none" poster="assets/img/v11/v11-m-bici-orilla.jpg" aria-label="Chicos en bicicleta por la senda junto al agua turquesa"><source src="assets/video/v11/v11-m-bici-orilla.mp4" type="video/mp4"></video></div>
+          <div class="ph"><img src="assets/img/v11/v11-m-bici-orilla.jpg" alt="" aria-hidden="true" decoding="async"><video data-auto muted loop playsinline preload="none" poster="assets/img/v11/v11-m-bici-orilla.jpg" aria-label="Chicos en bicicleta por la senda junto al agua turquesa"><source src="assets/video/v11/v11-m-bici-orilla.mp4" type="video/mp4"></video></div>
           <figcaption>Bici por la orilla</figcaption>
         </figure>
         <figure class="tile t8">
-          <div class="ph"><video data-auto muted loop playsinline preload="none" poster="assets/img/v4/v4-m-pareja.jpg" aria-label="Una pareja abrazada a la orilla de la laguna"><source src="assets/video/v4/v4-m-pareja.mp4" type="video/mp4"></video></div>
+          <div class="ph"><img src="assets/img/v4/v4-m-pareja.jpg" alt="" aria-hidden="true" decoding="async"><video data-auto muted loop playsinline preload="none" poster="assets/img/v4/v4-m-pareja.jpg" aria-label="Una pareja abrazada a la orilla de la laguna"><source src="assets/video/v4/v4-m-pareja.mp4" type="video/mp4"></video></div>
           <figcaption>Una tarde juntos</figcaption>
         </figure>
       </div>
@@ -818,5 +835,6 @@
 <script src="assets/v3.js"></script>
 <script src="assets/integrada/niebla-v11.js"></script>
 <script src="assets/b-vuelo.js"></script>
+<i class="safari-tint safari-tint--t" aria-hidden="true"></i><i class="safari-tint safari-tint--b" aria-hidden="true"></i>
 </body>
 </html>

@@ -342,3 +342,6 @@
   requestAnimationFrame(frame);
   setTimeout(end, 5000); // por si el navegador frena las animaciones en segundo plano
 })();
+
+/* v21: en Momentos el video se muestra solo cuando de verdad reproduce; si no, queda la foto */
+document.querySelectorAll(".momentos .ph > video").forEach((v) => v.addEventListener("playing", () => v.parentNode.classList.add("on"), { once: true }));
